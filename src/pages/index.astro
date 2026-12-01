@@ -64,7 +64,6 @@ const caseStudies = [
       width: 1356,
       height: 678,
       cover: true,
-      edge: true,
     },
   },
   {
@@ -79,7 +78,6 @@ const caseStudies = [
       width: 1288,
       height: 644,
       cover: true,
-      edge: true,
     },
   },
   {
@@ -102,7 +100,6 @@ const caseStudies = [
       width: 837,
       height: 279,
       cover: true,
-      edge: true,
     },
     external: {
       href: "https://uxplanet.org/ux-case-study-redesign-of-the-new-york-state-of-health-homepage-b92194b516b9",
@@ -116,7 +113,7 @@ const caseStudies = [
     note: "Coming soon",
     meta: "2020",
     tint: "#FFFDF9",
-    logo: { src: "/logos/zapier.png", width: 1140, height: 360, edge: true },
+    logo: { src: "/logos/zapier.png", width: 1140, height: 360 },
   },
 ];
 
@@ -284,7 +281,7 @@ const testimonials = [
               <li class:list={["cs-card", { "is-minor": c.minor }]}>
                 <Tag class="cs-link" href={href} {...linkAttrs}>
                   <div
-                    class:list={["cs-thumb", { "has-edge": c.logo?.edge }]}
+                    class="cs-thumb"
                     style={`--tint:${c.tint};${c.ratio ? `aspect-ratio:${c.ratio};` : ""}`}
                   >
                     {c.logo ? (
@@ -480,6 +477,12 @@ const testimonials = [
       </ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; {new Date().getFullYear()} Cat Tran</p>
+    </div>
+  </footer>
 </Layout>
 
 <script define:vars={{ testimonials }}>
@@ -642,7 +645,6 @@ const testimonials = [
     flex-direction: column;
     justify-content: center;
     padding: 10px 16px 12px;
-    border: 1px solid var(--hairline);
     border-radius: 12px;
     background: var(--surface);
     text-align: center;
@@ -700,11 +702,11 @@ const testimonials = [
     border: 0;
   }
   .eyebrow {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-weight: 500;
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: clamp(19px, 2vw, 22px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
     color: var(--terracotta-ink);
     margin: 0;
   }
@@ -777,10 +779,6 @@ const testimonials = [
     padding: 24px;
   }
 
-  .cs-thumb.has-edge {
-    outline: 1px solid var(--hairline);
-    outline-offset: -1px;
-  }
   .cs-logo {
     display: block;
     width: auto;
@@ -871,6 +869,11 @@ const testimonials = [
     object-fit: cover;
     border-radius: 14px;
   }
+  .about-copy {
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: 16px;
+    background: var(--surface);
+  }
   .about-copy p {
     margin: 0 0 16px;
     font-family: var(--font-sans);
@@ -891,7 +894,19 @@ const testimonials = [
   }
 
   .contact {
-    padding: 5vh 0 14vh;
+    padding: 5vh 0 8vh;
+  }
+  .site-footer {
+    position: relative;
+    z-index: 2;
+  }
+  .site-footer p {
+    margin: 0;
+    padding: 18px 0;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--warm-grey);
+    text-align: center;
   }
   .contact-links {
     list-style: none;
@@ -899,12 +914,23 @@ const testimonials = [
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 24px clamp(32px, 5vw, 64px);
+    gap: 12px;
   }
   .contact-links li {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    padding: 14px 20px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  /* The whole card is the click target. */
+  .contact-links a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
   .contact-k {
     font-family: var(--font-sans);
@@ -928,9 +954,12 @@ const testimonials = [
     text-decoration-color: currentColor;
   }
   .contact-links a:focus-visible {
+    outline: none;
+  }
+  .contact-links a:focus-visible::after {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 12px;
   }
   .cs-ext {
     width: 0.8em;
@@ -1025,7 +1054,6 @@ const testimonials = [
   .t-bubble {
     position: relative;
     background: var(--surface);
-    border: 1px solid var(--hairline);
     border-radius: 14px;
     padding: 20px 22px;
   }
@@ -1037,8 +1065,6 @@ const testimonials = [
     width: 16px;
     height: 16px;
     background: var(--surface);
-    border-left: 1px solid var(--hairline);
-    border-bottom: 1px solid var(--hairline);
     border-radius: 0 0 0 4px;
     transform: rotate(-45deg);
   }

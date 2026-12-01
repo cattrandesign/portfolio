@@ -58,6 +58,11 @@ const auditQuestions = [
       design system to be fully migrated into our platform. As of November
       2026, I've merged 53 PRs into the design system.
     </p>
+    <p class="visual-note">
+      <strong>A note on visuals:</strong> the illustrations in this case study
+      are representations made with Claude Code, not screenshots of the actual
+      product.
+    </p>
   </section>
 
   <section>
@@ -423,13 +428,26 @@ const auditQuestions = [
 </script>
 
 <style>
+  .visual-note {
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--surface);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--body-text);
+  }
+  .visual-note strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
   .sandbox-demo {
     display: grid;
     grid-template-columns: 176px 1fr;
     gap: 26px;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid var(--hairline);
     background: #fff;
   }
   .sandbox-controls {
